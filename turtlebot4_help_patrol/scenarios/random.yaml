@@ -1,0 +1,2 @@
+# Experiments: random people per seed (2 on the floor with a random answer, 3 normal, 3 objects).
+random: {n_help: 2, n_normal: 3, n_decoys: 3}

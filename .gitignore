@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+turtlebot4_help_patrol/tools/gz_pose_server/gz_pose_server
+# macOS (RoboStack) terminal setup, not part of the Linux version
+turtlebot4_help_patrol/scripts/env_sim.zsh

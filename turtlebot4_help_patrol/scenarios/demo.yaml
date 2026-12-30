@@ -1,0 +1,19 @@
+# Demo patrol (video): every situation once.
+#   P1 lying on the floor in bedroom A, does not answer      -> alert
+#   P2 sitting on the floor in the office, raises a hand     -> ok
+#   P3 in a wheelchair, P4 lying in a bed, P5 nurse walking   -> normal, left alone
+#   P6 standing in storage, falls 70 s after the start, no answer -> alert
+#   P7 in the common room waves, then confirms with a hand   -> alert (staff called)
+#   look-alike objects: blanket on the floor, coat, suitcase
+people:
+  - {name: P1, posture: lying_floor, model: Scrubs, side: -1, x: -2.4, y: 3.7, yaw: 3.14, answer: none}
+  - {name: P2, posture: sitting_floor, x: 1.1, y: -2.4, yaw: 2.4, answer: raise_hand, answer_delay: 3.0}
+  - {name: P3, posture: normal, model: PatientWheelChair, x: 4.4, y: 2.0, yaw: -2.5}
+  - {name: P4, posture: normal, model: TrolleyBedPatient, x: -4.3, y: 3.4, yaw: 0.0}
+  - {name: P5, posture: normal, model: Scrubs, x: -3.5, y: 0.1, walk: [[-3.5, 0.1], [2.5, -0.2]]}
+  - {name: P6, posture: lying_floor, model: Standing person, side: -1, x: 3.3, y: -3.2, yaw: 0.4, fall_at: 70, answer: none}
+  - {name: P7, posture: normal, model: Casual female, x: 4.6, y: 3.6, yaw: -2.4, call: true, answer: raise_hand}
+decoys:
+  - {kind: blanket, x: -4.4, y: -2.2, yaw: 0.2}
+  - {kind: coat, x: -0.4, y: 2.2, yaw: 1.0}
+  - {kind: suitcase, x: 2.6, y: 1.6, yaw: 0.5}

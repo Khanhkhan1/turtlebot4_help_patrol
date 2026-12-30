@@ -1,0 +1,46 @@
+# Help patrol parameters (project plan 1.2-3.3). Values are starting points.
+people_perception:
+  ros__parameters:
+    posture_model: learned       # learned (posture detector + rules) | geometry (pose model + rules) | person_only
+    pose_weights: yolo11n-pose.pt
+    posture_weights: ""          # set by the launch file (weights/posture_sim.pt)
+    device: auto                 # auto: CUDA, else Apple MPS, else CPU
+    conf: 0.35
+    imgsz: 640
+    w_learned: 0.6
+    camera_hfov: 1.047           # sim only: Gazebo Fortress camera_info has 320x240 intrinsics. Real robot: 0.0
+    image_topic: /oakd/rgb/preview/image_raw
+    compressed: false
+    debug_rate: 4.0
+
+people_tracker:
+  ros__parameters:
+    gate: 1.0
+    max_age: 4.0
+    publish_age: 0.6           # publish only tracks matched this recently (camera 10 Hz)
+
+help_manager:
+  ros__parameters:
+    approach_floor: 1.9          # stop this far from a person on the floor (1.75 m body + raised hand in view)
+    approach_upright: 2.8        # ... from a standing caller (shoulder-level gestures in view)
+    ask_timeout: 10.0
+    answer_gate: 1.0             # s; ignore gestures that predate the question
+    min_det_dist: 0.5            # m; a person closer than this is only legs in the low camera
+    max_det_dist: 4.5            # m; farther sightings wait until the robot is closer (box bottom near the horizon)
+    unstick_near: 0.4            # m; unstick after a failed goal if an obstacle is this close
+    unstick_moved: 0.3           # m; ... and the robot moved less than this during the goal
+    unstick_drive: 0.35          # m; turn to the most open direction, creep forward this far
+    unstick_map_clear: 0.25      # m; ... or the pose is this close to a map wall (costmap has the static map)
+    stall_time: 25.0             # s; ... or it moved < 0.15 m in this time, far from the goal (stall)
+    alert_wait: 20.0             # sim: resume the patrol after this without acknowledgement
+    cooldown: 300.0
+    min_conf: 0.55
+    min_immobile: 2.0
+    scan_at_waypoints: true
+    # room waypoints: x, y pairs (first = home in the corridor)
+    waypoints: [-4.6, 0.0, -3.2, 2.7, -3.2, -2.5, 0.2, -2.6, 3.6, -2.6, 0.5, 2.6, 3.8, 2.4, 4.6, 0.0, 0.0, 0.0]
+
+feedback:
+  ros__parameters:
+    tts: true
+    voice: ""                # "": espeak-ng en (Linux) or say Samantha (macOS)

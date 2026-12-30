@@ -1,0 +1,4 @@
+uint32 id                       # help event id (0 = the current alert)
+---
+bool success
+string message
